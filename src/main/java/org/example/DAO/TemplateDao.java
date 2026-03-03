@@ -6,7 +6,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 
 public class TemplateDao {
-    public boolean insertTemplate(Template template) {
+    public boolean insertTemplate(TemplateEntity template) {
 
         String sql = "INSERT INTO notification_templates " +
                 "(event_code, channel, template_id, template_type, active) " +
@@ -28,4 +28,21 @@ public class TemplateDao {
             return false;
         }
     }
-}
+
+
+        public TemplateEntity fetchTemplate(String eventCode) {
+
+            TemplateEntity t = new TemplateEntity();
+
+            if ("OTP_LOGIN".equals(eventCode)) {
+                t.setTemplateId("otp_auth_template");
+                t.setTemplateType("OTP");
+            } else {
+                t.setTemplateId("debit_alert_template");
+                t.setTemplateType("ALERT");
+            }
+
+            return t;
+        }
+    }
+

@@ -1,7 +1,8 @@
 package Gupshup;
 
 
-import GupshupEncryption.GupShupSMSEncryption;
+
+import GupshupEncryption.GupshupSMSEncryption;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -18,16 +19,15 @@ import java.net.URL;
 
             try {
 
-                // 1️⃣ Convert DTO → JSON
+
                 ObjectMapper mapper = new ObjectMapper();
                 String jsonPayload =
                         mapper.writeValueAsString(request);
 
-                // 2️⃣ Encrypt JSON
                 String encryptedData =
-                        GupShupSMSEncryption.buildEncryptData(jsonPayload);
+                        GupshupSMSEncryption.buildEncryptData(jsonPayload);
 
-                // 3️⃣ HTTP Call
+
                 URL url = new URL(API_URL);
                 HttpURLConnection conn =
                         (HttpURLConnection) url.openConnection();

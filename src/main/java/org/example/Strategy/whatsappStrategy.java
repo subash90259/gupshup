@@ -1,37 +1,40 @@
-package Strategy;
+package strategy;
 
-import Gupshup.MessageDto;
-import Gupshup.TemplateDto;
-import Gupshup.WhatsAppRequest;
+import DAO.TemplateEntity;
+import DAO.TemplateDao;
+
+import Handler.AlertWhatsappHandler;
+import Handler.OtpWhatsappHandler;
+import Handler.WhatsappTemplateHandler;
+import Notification.NotificationRequest;
 import org.example.AbstractGupshupStrategy;
 
-import java.util.Arrays;
-import java.util.Arrays;
-
-public class whatsappStrategy extends AbstractGupshupStrategy {
 
 
+public class whatsappStrategy
+        extends AbstractGupshupStrategy {
+
+    private TemplateDao templateDao = new TemplateDao();
+
+    @Override
+    protected Object buildRequest(
+            NotificationRequest request) {
 
 
+        TemplateEntity template =
+                templateDao.fetchTemplate(
+                        request.getEventCode());
 
-        @Override
-        public Object buildRequest(String mobile, String otp) {
 
-            TemplateDto template = new TemplateDto();
-            template.setId("otp_auth_template");
-            template.setParams(Arrays.asList(otp, "5"));
+        WhatsappTemplateHandler handler;
 
-            MessageDto msg = new MessageDto();
-            msg.setType("template");
-            msg.setTemplate(template);
-
-            WhatsAppRequest req = new WhatsAppRequest();
-            req.setChannel("whatsapp");
-            req.setSource("919999999999");
-            req.setDestination(mobile);
-            req.setMessage(msg);
-
-            return req;
+        if ("OTP".equals(template.getTemplateType())) {
+            handler = new OtpWhatsappHandler();
+        } else {
+            handler = new AlertWhatsappHandler();
         }
-    }
 
+
+        return handler.buildDto(template, request);
+    }
+}

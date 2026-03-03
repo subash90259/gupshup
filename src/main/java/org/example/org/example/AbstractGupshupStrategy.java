@@ -1,10 +1,11 @@
 package org.example;
 import Gupshup.GupshupClient;
 import Gupshup.WhatsAppRequest;
-import Strategy.whatsappStrategy;
+import Notification.NotificationRequest;
 
 
-public class AbstractGupshupStrategy implements MessageStrategy {
+
+public abstract class AbstractGupshupStrategy implements MessageStrategy {
 
 
     protected GupshupClient client = new GupshupClient();
@@ -14,10 +15,10 @@ public class AbstractGupshupStrategy implements MessageStrategy {
 
         try {
 
-            // 1️⃣ Subclass builds DTO
+
             Object requestDto = buildRequest(mobile, otp);
 
-            // 2️⃣ Common API call
+
             return client.send(requestDto);
 
         } catch (Exception e) {
@@ -28,7 +29,10 @@ public class AbstractGupshupStrategy implements MessageStrategy {
 
     // Only this differs per channel
     protected Object buildRequest(String mobile, String otp) {
-        whatsappStrategy WhatsappStrategy = new whatsappStrategy();
+        strategy.whatsappStrategy WhatsappStrategy = new strategy.whatsappStrategy();
         WhatsappStrategy.buildRequest(String mobile, String otp);
     }
+
+    protected abstract Object buildRequest(
+            NotificationRequest request);
 }

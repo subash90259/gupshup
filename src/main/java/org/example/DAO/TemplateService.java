@@ -12,7 +12,7 @@ public class TemplateService {
                                 String templateId,
                                 String templateType) {
 
-            Template template = new Template();
+            TemplateEntity template = new TemplateEntity();
             template.setEventCode(eventCode);
             template.setChannel(channel);
             template.setTemplateId(templateId);

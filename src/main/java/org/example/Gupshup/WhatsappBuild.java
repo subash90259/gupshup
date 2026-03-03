@@ -24,7 +24,7 @@ package Gupshup;
             WhatsAppRequest request = new WhatsAppRequest();
             request.setChannel("whatsapp");
             request.setSource("919999999999");
-            request.setDestination(mobile);
+            request.setdestination(mobile);
             request.setMessage(msg);
 
 

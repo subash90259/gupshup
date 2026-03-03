@@ -13,9 +13,13 @@ public class WhatsAppRequest {
     public String getSource() { return source; }
     public void setSource(String source) { this.source = source; }
 
-    public String getDestination() { return destination; }
-    public void setDestination(String destination) { this.destination = destination; }
+    public String getdestination() { return destination; }
+    public void setdestination(String destination) { this.destination = destination; }
 
     public MessageDto getMessage() { return message; }
     public void setMessage(MessageDto message) { this.message = message; }
+
+    public String getmobile() {
+        return null;
+    }
 }
